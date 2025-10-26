@@ -1,6 +1,8 @@
 from django.db import models
 from django.utils.text import slugify
 
+# ---------------------- CATEGORY MODEL ----------------------
+# Represents a product category
 class Category(models.Model):
     name = models.CharField(max_length=20)
     slug = models.CharField(max_length=25, unique=True)
@@ -14,7 +16,10 @@ class Category(models.Model):
     
     def __str__(self):
         return self.name
-    
+
+
+# ---------------------- SIZE MODEL ----------------------
+# Represents a size option for products.
 class Size(models.Model):
     name = models.CharField(max_length=20)
     
@@ -22,6 +27,10 @@ class Size(models.Model):
     def __str__(self):
         return self.name
 
+
+# ---------------------- PRODUCTSIZE MODEL ----------------------
+# Represents the relationship between a product and a size,
+# and stores how many items of that size are in stock.
 class ProductSize(models.Model):
     product = models.ForeignKey('Products', on_delete=models.CASCADE,
                                 related_name='product_size')
@@ -31,6 +40,9 @@ class ProductSize(models.Model):
     def __str__(self):
         return f"{self.size.name} ({self.stock} in stock) for {self.product.name}"
 
+
+# ---------------------- PRODUCTS MODEL ----------------------
+# Represents the main product in the store (e.g., Polo Shirt, Leather Jacket, etc.)
 class Products(models.Model):
     name = models.CharField(max_length=100)
     slug = models.CharField(max_length=100, unique=True)
@@ -51,7 +63,10 @@ class Products(models.Model):
         
     def __str__(self):
         return self.name
-        
+
+
+# ---------------------- PRODUCTIMAGE MODEL ----------------------
+# Represents additional (secondary) images of a product.
 class ProductImage(models.Model):
     product = models.ForeignKey(Products, on_delete=models.CASCADE,
                                 related_name='images')
